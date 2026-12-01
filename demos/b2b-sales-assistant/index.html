@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>B2B 销售跟进助手</title>
+<style>
+:root{--ink:#182f37;--muted:#52696b;--paper:#f5f6f2;--line:#d6ded8;--green:#00675b;--pale:#e5f2ec;--dark:#133b3b;--gold:#795323;--warm:#f7f0e1;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "Inter","PingFang SC","Microsoft YaHei",sans-serif}button,select,textarea{font:inherit}button,select,summary,input[type=checkbox]{cursor:pointer}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e89d42;outline-offset:3px}button{transition:background .14s}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.055em;line-height:1.2}h2{font-size:20px;letter-spacing:-.035em}h3{font-size:15px}header{background:var(--dark);color:white}main,.head{max-width:1220px;margin:auto}.head{padding:17px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:730}.brandmark{position:relative;width:25px;height:23px;border-top:4px solid #acd6c3;border-bottom:4px solid #acd6c3;transform:skew(-13deg)}.brandmark:after{content:"";position:absolute;left:2px;top:5px;width:15px;height:4px;background:#acd6c3}.mode{font-size:12px;color:#d9e7de;border:1px solid #58746b;border-radius:20px;padding:3px 11px;white-space:nowrap}
+main{padding:24px 32px 28px}.toolbar{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}.field{display:grid;gap:3px}.field label,.kicker{color:var(--muted);font-size:12px;font-weight:650}.field select{min-width:182px;border:1px solid #b9c6c0;border-radius:6px;background:white;color:var(--ink);padding:6px 30px 6px 9px}.headnote{font-size:13px;color:var(--muted);margin-left:auto}.hero{margin:29px 0 17px}.hero-meta{font-size:13px;color:var(--green);font-weight:670;margin-bottom:4px}.en{color:var(--muted);font-size:14px;margin-top:5px}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat,.panel,.locked{border:1px solid var(--line);background:white;border-radius:10px}.stat{min-height:162px;padding:17px 18px 14px;display:flex;flex-direction:column;align-items:flex-start}.stat h3{color:var(--muted);font-size:13px;font-weight:580}.stat strong{font-size:24px;font-weight:720;letter-spacing:-.04em;line-height:1.4;margin:4px 0}.stat p{font-size:13px;color:var(--muted)}.stat:first-child{border-top:3px solid var(--green);padding-top:15px}.refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:8px}.ref{background:transparent;border:0;color:var(--green);font:600 12px/1.5 ui-monospace,"SFMono-Regular",monospace;padding:1px 1px;border-bottom:1px dotted #8fb0a3}.ref:hover{background:var(--pale)}.columns{display:grid;grid-template-columns:1.06fr 1fr;align-items:start;gap:16px;margin-top:16px}.panel{padding:20px 22px}.sub{color:var(--muted);font-size:13px}.records{margin-top:11px}.record{border-top:1px solid #e2e7e1;padding:9px 0}.record summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.record summary::-webkit-details-marker{display:none}.record summary:after{content:'＋';margin-left:auto;color:var(--muted);font-size:16px}.record[open] summary:after{content:'−'}.record time{font:12px/1.5 ui-monospace,monospace;color:var(--muted)}.tag{padding:1px 6px;border-radius:3px;background:var(--pale);color:#225c4e;font-size:11px;font-weight:650}.tag.inquiry{background:var(--warm);color:var(--gold)}.record-id{font:12px/1.4 ui-monospace,monospace;color:var(--muted)}.excerpt{margin:8px 0 1px;padding:10px 12px;background:#f4f6f2;border-left:2px solid #92aea0;font-size:13px;overflow-wrap:anywhere}.excerpt span{display:block;color:var(--muted);margin-top:3px;font-size:12px}.action-box{margin:12px 0;padding:13px 15px;background:#f3f7f2;border-radius:6px}.action-box p{font-size:14px;margin-top:3px}.check{display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--ink);cursor:pointer}.check input{margin:4px 0 0;accent-color:var(--green);width:15px;height:15px}.primary{border:0;border-radius:6px;color:white;background:var(--green);font-weight:620;padding:7px 16px;margin-top:12px}.primary:hover{background:#084e47}.primary:disabled{background:#e3e8e2;color:#62716b;cursor:default}.editable{display:grid;gap:4px;margin-top:12px}.editable label{font-size:13px;font-weight:650}textarea{resize:vertical;color:var(--ink);background:#fbfcf9;border:1px solid #bccbc2;border-radius:6px;padding:12px;width:100%;min-height:215px;line-height:1.55;font-size:14px}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;color:var(--muted);font-size:12px;line-height:1.7}.locked{margin-top:24px;padding:32px}.locked h1{font-size:26px}.locked p{margin-top:8px;color:var(--muted)}[hidden]{display:none!important}
+.translation{margin:10px 0 3px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;line-height:1.7}.translation h3{color:var(--green);font-size:13px;margin-bottom:4px}.translation p+p{margin-top:6px}
+@media(max-width:800px){.columns{grid-template-columns:1fr}.field select{min-width:145px}.headnote{margin-left:0}.stat{padding:12px}.stat:first-child{padding-top:10px}.stat strong{font-size:20px}.hero{margin-top:19px}}
+@media(max-width:600px){main,.head{padding-left:16px;padding-right:16px}.toolbar{gap:8px 12px}.field select{font-size:14px;min-width:0;width:100%}.headnote{width:100%}.summary{grid-template-columns:1fr;gap:8px}.stat{min-height:0}.panel{padding:16px}.record summary{gap:5px}.columns{gap:10px}.mode{font-size:11px}.head{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="brandmark" aria-hidden="true"></span>B2B 销售跟进助手</div><span class="mode">离线演示 · 虚构数据</span></div></header>
+<main>
+<section class="toolbar" aria-label="选择演示身份和客户">
+<div class="field"><label for="role">演示身份</label><select id="role"><option value="east">销售 · 林宁</option><option value="west">销售 · 周晨</option></select></div>
+<div class="field"><label for="account">客户档案</label><select id="account"></select></div>
+<span class="headnote">资料截至 2026 年 10 月 12 日</span>
+</section>
+<div id="workspace" aria-live="polite"></div>
+<footer>本页使用预置样本和规则生成简报与邮件草稿，全程离线，未接入集团模型。切换身份只演示权限效果，所有虚构资料均随文件提供。生产接入需在服务端鉴权，从获授权的 ERP 与 CRM 取数，并通过内网调用集团模型。编辑内容仅在当前客户视图临时保留。</footer>
+</main>
+<script>
+'use strict';
+const accounts = [
+  {id:'C-101', owner:'east', name:'砾湾建材', english:'Gravel Bay Materials', contact:'Gravel Bay purchasing team', records:[
+    {id:'PO-01', date:'2026-03-06', kind:'order', product:'纤维水泥板', spec:'标准平边、12 mm', text:'已确认订单：标准平边纤维水泥板，厚 12 mm，300 张。'},
+    {id:'PO-02', date:'2026-05-05', kind:'order', product:'纤维水泥板', spec:'标准平边、12 mm', text:'已确认订单：标准平边纤维水泥板，厚 12 mm，320 张。'},
+    {id:'PO-03', date:'2026-07-06', kind:'order', product:'纤维水泥板', spec:'标准平边、12 mm', text:'已确认订单：标准平边纤维水泥板，厚 12 mm，280 张。'},
+    {id:'PO-04', date:'2026-09-04', kind:'order', product:'纤维水泥板', spec:'标准平边、12 mm', text:'已确认订单：标准平边纤维水泥板，厚 12 mm，300 张。'},
+    {id:'M-05', date:'2026-10-09', kind:'inquiry', product:'纤维水泥板', text:'Could your 12 mm fibre cement boards be supplied with a custom edge for our next project? We have not finalised the quantity.',
+      textZh:'我们下个项目打算用贵司的 12 毫米纤维水泥板，请问板边可以定制吗？采购数量还没确定。',
+      subjectZh:'确认 12 毫米纤维水泥板的边型',
+      bodyZh:'感谢您来信咨询。您之前订购的 12 毫米纤维水泥板采用的是标准平边。这次项目需要什么样的边型？烦请发一份边型图纸，并确认采购数量，方便我们在报价前核对具体要求。',
+      change:'询问定制边型', next:'请客户提供边型图纸并确认数量，再交给报价同事核对。', check:'已核对 12 mm 历史规格，定制边型和本次数量仍待客户确认。', subject:'Edge profile for your 12 mm fibre cement boards', body:'Thank you for asking about a custom edge for the 12 mm fibre cement boards. Your previous orders specified a standard flat edge. Could you share the required profile drawing and confirm the quantity for this project? We can review the requirements before preparing a quotation.'}
+  ]},
+  {id:'C-202', owner:'east', name:'远岬工程', english:'Far Cape Projects', contact:'Far Cape purchasing team', records:[
+    {id:'M-06', date:'2026-10-07', kind:'inquiry', product:'外墙板', text:'We are exploring exterior panels for a new project. Could you review a custom size? The drawing and quantities are still being prepared.',
+      textZh:'我们正在为一个新项目挑选外墙板。请问能否帮忙评估定制尺寸？我们还在准备图纸，也在核算用量。',
+      subjectZh:'确认定制外墙板的尺寸',
+      bodyZh:'感谢您咨询定制尺寸的外墙板。图纸备妥后，烦请告知所需尺寸和预计采购数量。我们会先和技术团队一起评估，再与您商谈报价。',
+      change:'询问定制尺寸', next:'先索取外墙板的尺寸图和预计数量，供技术同事评估。', check:'已核对询盘，尺寸图和预计数量仍待客户提供。', subject:'Dimensions for your exterior panel enquiry', body:'Thank you for your enquiry about custom-sized exterior panels. When the drawing is available, could you share the dimensions and the estimated quantity? We can review these with our technical team before discussing a quotation.'}
+  ]},
+  {id:'C-303', owner:'west', name:'松港建设', english:'Pine Quay Construction', contact:'Pine Quay purchasing team', records:[
+    {id:'PO-07', date:'2026-08-03', kind:'order', product:'室内饰面板', spec:'哑光白、8 mm', text:'已确认订单：哑光白室内饰面板，厚 8 mm，180 张。'},
+    {id:'PO-08', date:'2026-09-14', kind:'order', product:'室内饰面板', spec:'哑光白、8 mm', text:'已确认订单：哑光白室内饰面板，厚 8 mm，200 张。'},
+    {id:'M-09', date:'2026-10-12', kind:'inquiry', product:'室内饰面板', text:'For our next interior panel order, is a grey finish available? The quantity is still under review.',
+      textZh:'我们下一批室内饰面板想用灰色，请问有这种饰面吗？采购数量还在核算中。',
+      subjectZh:'确认下一批室内饰面板的饰面要求',
+      bodyZh:'感谢您来信咨询灰色饰面。您之前订购的是 8 毫米厚的哑光白饰面板。烦请确认这次需要的灰色色号、板材厚度和预计采购数量，以便我们核实可选方案。',
+      change:'询问灰色饰面', next:'确认灰色色号、数量及是否沿用 8 mm 厚度。', check:'已核对历史饰面和厚度，本次灰色色号、厚度和数量仍待确认。', subject:'Finish for your next interior panel order', body:'Thank you for asking about a grey finish. Your previous orders specified an 8 mm matt white panel. Could you confirm the grey colour reference, the thickness required and the intended quantity? We can then check the options internally.'}
+  ]}
+];
+const roleSelect=document.getElementById('role');
+const accountSelect=document.getElementById('account');
+const workspace=document.getElementById('workspace');
+function element(tag, className, content) {
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  if(content!==undefined) node.textContent=content;
+  return node;
+}
+function provenance(record) {
+  return record.kind==='order'?'ERP · 已确认采购订单':'CRM · 客户邮件';
+}
+function intervalsFor(orders) {
+  const day=86400000;
+  return orders.slice(1).map((order,index)=>(Date.parse(order.date+'T00:00:00Z')-Date.parse(orders[index].date+'T00:00:00Z'))/day);
+}
+function median(values) {
+  const sorted=[...values].sort((a,b)=>a-b);
+  const middle=Math.floor(sorted.length/2);
+  return sorted.length%2===1?sorted[middle]:(sorted[middle-1]+sorted[middle])/2;
+}
+function showRecord(id) {
+  const row=document.getElementById('record-'+id);
+  if(!row) return;
+  row.open=true;
+  row.querySelector('summary').focus();
+  row.scrollIntoView({block:'nearest'});
+}
+function citations(records) {
+  const group=element('div','refs');
+  for(const record of records) {
+    const link=element('button','ref',record.id);
+    link.type='button';
+    link.setAttribute('aria-label','展开原始记录 '+record.id);
+    link.addEventListener('click',()=>showRecord(record.id));
+    group.append(link);
+  }
+  return group;
+}
+function metric(title,value,description,records) {
+  const box=element('article','stat');
+  box.append(element('h3','',title),element('strong','',value),element('p','',description));
+  if(records.length) box.append(citations(records));
+  return box;
+}
+function purchaseIntervalCard(orders,gaps,product) {
+  const title='历史采购间隔';
+  if (orders.length===0) {
+    return metric(title,'目前只有询价','客户问过'+product+'，还没有这类产品的成交记录。',orders);
+  }
+  if (orders.length===1) {
+    return metric(title,'目前只买过一次','这笔'+product+'订单成交于 '+orders[0].date+'。下次成交后，就能知道两次采购相隔多久。',orders);
+  }
+  if (orders.length===2) {
+    return metric(title,'两次采购相隔 '+gaps[0]+' 天','客户一共买过两次'+product+'，还看不出平时多久买一次。',orders);
+  }
+  return metric(title,median(gaps)+' 天','过去 '+orders.length+' 笔订单，相邻两次采购分别间隔 '+gaps.join('、')+' 天。这里取的是中位数。',orders);
+}
+function sourceList(records) {
+  const panel=element('section','panel');
+  panel.append(element('h2','','往来凭据'),element('p','sub','展开条目可查看原始记录和来源。'));
+  const list=element('div','records');
+  for(const record of [...records].reverse()) {
+    const row=element('details','record');
+    row.id='record-'+record.id;
+    const heading=element('summary');
+    const date=element('time','',record.date);
+    date.dateTime=record.date;
+    const isOrder=record.kind==='order';
+    heading.append(date,element('span',isOrder?'tag':'tag inquiry',isOrder?'成交':'询盘'),element('span','',isOrder?record.product:record.change),element('span','record-id',record.id));
+    const quote=element('div','excerpt',record.text);
+    if (!isOrder) {
+      const translation=element('div','translation');
+      translation.append(element('h3','','来信中文译文'),element('p','',record.textZh));
+      quote.append(translation);
+    }
+    quote.append(element('span','',provenance(record)+' · '+record.id));
+    row.append(heading,quote);
+    list.append(row);
+  }
+  panel.append(list);
+  return panel;
+}
+function nextStep(account,latest) {
+  const panel=element('section','panel');
+  panel.append(element('h2','','准备跟进邮件'),element('p','sub','核对最新询盘，再为采购联系人拟英文邮件。'));
+  const action=element('div','action-box');
+  action.append(element('h3','','建议下一步'),element('p','',latest.next),citations([latest]));
+  const checkLabel=element('label','check');
+  const check=element('input');
+  check.type='checkbox';
+  check.id='reviewed';
+  checkLabel.append(check,element('span','',latest.check));
+  const generate=element('button','primary','生成英文草稿');
+  generate.type='button';
+  generate.disabled=true;
+  const editor=element('div','editable');
+  editor.hidden=true;
+  const label=element('label','','英文草稿 · 可编辑');
+  label.htmlFor='draft';
+  const draft=element('textarea');
+  draft.id='draft';
+  draft.lang='en';
+  const translation=element('div','translation');
+  const translationTitle=element('h3','','草稿中文译文');
+  translation.append(translationTitle,
+    element('p','','主题：'+latest.subjectZh),
+    element('p','',account.name+'采购团队，您好！'),
+    element('p','',latest.bodyZh),
+    element('p','','顺祝商祺！销售团队'));
+  const originalDraft='Subject: '+latest.subject+'\n\nDear '+account.contact+',\n\n'+latest.body+'\n\nBest regards,\nSales team';
+  draft.addEventListener('input',()=>{
+    translationTitle.textContent=draft.value===originalDraft?'草稿中文译文':'初稿中文译文（英文已编辑）';
+  });
+  editor.append(label,draft,translation,element('p','sub','对外发送前由销售复核。此演示没有发送功能。'));
+  check.addEventListener('change',()=>{
+    generate.disabled=!check.checked;
+    generate.hidden=false;
+    if(!check.checked){draft.value='';editor.hidden=true;}
+  });
+  generate.addEventListener('click',()=>{
+    if(!check.checked||roleSelect.value!==account.owner||accountSelect.value!==account.id) return;
+    draft.value=originalDraft;
+    translationTitle.textContent='草稿中文译文';
+    editor.hidden=false;
+    generate.hidden=true;
+    draft.focus();
+  });
+  panel.append(action,checkLabel,generate,editor);
+  return panel;
+}
+function showAccount() {
+  workspace.replaceChildren();
+  const account=accounts.find(item=>item.id===accountSelect.value&&item.owner===roleSelect.value);
+  if(!account) {
+    const notice=element('section','locked');
+    notice.append(element('h1','','该客户不在当前销售的负责范围'),element('p','','请选择有权查看的客户，或切回该客户所属的演示身份。当前视图已清空。'));
+    workspace.append(notice);
+    return;
+  }
+  const records=[...account.records].sort((a,b)=>a.date.localeCompare(b.date));
+  const inquiries=records.filter(record=>record.kind==='inquiry');
+  const latest=inquiries.at(-1);
+  const orders=records.filter(record=>record.kind==='order'&&record.product===latest.product);
+  const gaps=intervalsFor(orders);
+  const purchaseInterval=purchaseIntervalCard(orders,gaps,latest.product);
+  const specs=[...new Set(orders.map(order=>order.spec))];
+  const preference=specs.length===0?'暂无成交规格':specs.length===1?specs[0]:'历史规格有差异';
+  const prefNote=orders.length?orders.length+' 笔同品类成交记录中的规格，本次要求需另行确认。':'现有线索来自客户询盘，尚无成交记录可归纳采购偏好。';
+  const hero=element('div','hero');
+  hero.append(element('div','hero-meta','客户跟进简报 / '+account.id),element('h1','',account.name),element('p','en',account.english+'　·　'+latest.product));
+  const stats=element('section','summary');
+  stats.setAttribute('aria-label','客户情况');
+  stats.append(purchaseInterval,metric('历史成交规格',preference,prefNote,orders),metric('最新采购线索',latest.change,'最近询盘于 '+latest.date+'。尚未形成新的已确认订单。',[latest]));
+  const columns=element('div','columns');
+  columns.append(sourceList(records),nextStep(account,latest));
+  workspace.append(hero,stats,columns);
+}
+function refreshAccountOptions() {
+  const previous=accountSelect.value;
+  accountSelect.replaceChildren();
+  for(const account of accounts) {
+    const label=account.owner===roleSelect.value?account.id+' · '+account.name:account.id+' · 受限样本';
+    const option=element('option','',label);
+    option.value=account.id;
+    accountSelect.append(option);
+  }
+  if(previous) accountSelect.value=previous;
+  showAccount();
+}
+roleSelect.addEventListener('change',refreshAccountOptions);
+accountSelect.addEventListener('change',showAccount);
+refreshAccountOptions();
+</script>
+</body>
+</html>
